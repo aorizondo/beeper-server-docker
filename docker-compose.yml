@@ -5,8 +5,33 @@ services:
     container_name: beeper
     restart: unless-stopped
     init: true                     # tini: reaps the bridge processes
+    # The container starts as root only to fix /data ownership, then drops to uid 10001 (see start.sh):
+    # it keeps just the capabilities for that one chown + setpriv, and cannot gain more.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETUID
+      - SETGID
     environment:
       BRIDGES: "sh-whatsapp"       # self-hosted bridges started by bbctl; empty = none
+      BEEPER_MCP_API_KEY: "${BEEPER_MCP_API_KEY:-}"     # from .env; empty = MCP/UI not started
+      BEEPER_MCP_READONLY: "${BEEPER_MCP_READONLY:-0}"  # 1 = read-only tools only
+      BEEPER_UI_PASSWORD: "${BEEPER_UI_PASSWORD:-}"     # web UI login; empty = no UI on 0.0.0.0
+      BEEPER_UI: "${BEEPER_UI:-1}"                      # 0 = no web UI, MCP and API only
+      # Optional:
+      # BEEPER_UI_OPEN: "1"                # no password and still serve the UI: only on a private port
+      # BEEPER_MCP_ALLOWED_HOSTS: "localhost:8000,beeper.example.com"  # Host allowed for the UI and cookie /api (421 otherwise)
+      # BEEPER_TRUST_PROXY: "1"            # only behind a reverse proxy (X-Forwarded-For/Proto)
+      # BEEPER_MCP_SETUP: ""               # 0 = no setup over MCP (default), 1 = setup tools, full = also destructive ones
+      # BEEPER_ACCESS_TOKEN: "…"           # limited token (preferred over /data/.beeper/targets/desktop.json)
+      # BEEPER_TOKEN_FILE: ""               # defaults to /data/.beeper/targets/desktop.json
+      # BEEPER_MCP_UPLOAD_DIR: ""           # unset = uploads by local path are disabled; never /data
+      # BEEPER_MCP_MAX_UPLOAD_BYTES: ""
+      # BEEPER_MCP_MAX_REPLAY_MS: ""
     volumes:
       - beeper-data:/data          # server database and keys, CLI and bbctl logins: back it up
     mem_limit: 1g
@@ -14,6 +39,8 @@ services:
     # Publish it on loopback only: the API token gives access to all your chats.
     ports:
       - "127.0.0.1:23373:23373"
+      # beeper-mcp: web UI and setup at http://<host>:8000/, MCP at /v1/mcp (needs BEEPER_MCP_API_KEY).
+      - "127.0.0.1:8000:8000"
 
 volumes:
   beeper-data:
