@@ -3,7 +3,7 @@ name: image
 # Builds the image and pushes it to the repository owner's GitHub Container Registry.
 # The package is private by default; keep it that way (it contains Beeper's software).
 #
-# The build installs `beeper-mcp` from npm (ARG BEEPER_MCP_PKG, default beeper-mcp@0.1.0). To build an
+# The build installs `beeper-mcp` from npm (ARG BEEPER_MCP_PKG, default beeper-mcp@0.1.1). To build an
 # unpublished version, pass --build-arg BEEPER_MCP_PKG=/tmp/vendor/beeper-mcp-<version>.tgz with the
 # tarball copied into vendor/ (see the Dockerfile).
 # Pull requests only build the image (no login, no push), so they never overwrite the published tags.

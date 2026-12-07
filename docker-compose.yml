@@ -27,8 +27,8 @@ services:
       # BEEPER_MCP_ALLOWED_HOSTS: "localhost:8000,beeper.example.com"  # Host allowed for the UI and cookie /api (421 otherwise)
       # BEEPER_TRUST_PROXY: "1"            # only behind a reverse proxy (X-Forwarded-For/Proto)
       # BEEPER_MCP_SETUP: ""               # 0 = no setup over MCP (default), 1 = setup tools, full = also destructive ones
-      # BEEPER_ACCESS_TOKEN: "…"           # limited token (preferred over /data/.beeper/targets/desktop.json)
-      # BEEPER_TOKEN_FILE: ""               # defaults to /data/.beeper/targets/desktop.json
+      # BEEPER_ACCESS_TOKEN: "…"           # limited token (preferred over the Beeper CLI token)
+      # BEEPER_TOKEN_FILE: ""               # defaults to the newest /data/.beeper/targets/*.json
       # BEEPER_MCP_UPLOAD_DIR: ""           # unset = uploads by local path are disabled; never /data
       # BEEPER_MCP_MAX_UPLOAD_BYTES: ""
       # BEEPER_MCP_MAX_REPLAY_MS: ""

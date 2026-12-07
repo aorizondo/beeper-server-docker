@@ -159,7 +159,7 @@ not tied to a host name. OpenCode:
 | `BEEPER_MCP_PORT` | `8000` | Where beeper-mcp listens. |
 | `BEEPER_MCP_READONLY` | `0` | `1` exposes read-only tools only (no sending, no archive…). |
 | `BEEPER_ACCESS_TOKEN` | *(unset)* | **Preferred:** a dedicated limited token (read-only or read+write). |
-| `BEEPER_TOKEN_FILE` | `/data/.beeper/targets/desktop.json` | Fallback: the **full-access** token written by `beeper-setup login`. |
+| `BEEPER_TOKEN_FILE` | newest `/data/.beeper/targets/*.json` | Fallback: the **full-access** token written by `beeper-setup login`. |
 | `BEEPER_MCP_UPLOAD_DIR` | *(unset)* | Directory for uploads by local file path. Unset disables them; never point it at `/data`. |
 | `BEEPER_MCP_MAX_UPLOAD_BYTES` | beeper-mcp's own | Cap for one upload. |
 | `BEEPER_MCP_MAX_REPLAY_MS` | beeper-mcp's own | How far back an events stream may replay. |

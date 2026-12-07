@@ -48,7 +48,7 @@ ARG BBCTL_SHA256=ff3091816429d41aeb51871445f8ccd77864ebe479a57a4b4a5981fd5051a73
 ARG BEEPER_CLI_VERSION=0.6.2
 ARG BEEPER_CLI_SHA256=a881e1d2bc91e31218b251716644ec5f8d161d5ccb30e7eab66cf2ba6410511d
 # Published package, or a local tarball copied into vendor/ (see the note at the top).
-ARG BEEPER_MCP_PKG=beeper-mcp@0.1.0
+ARG BEEPER_MCP_PKG=beeper-mcp@0.1.1
 
 LABEL org.opencontainers.image.title="beeper-server" \
       org.opencontainers.image.description="Beeper Server + bbctl self-hosted bridges + Beeper CLI + beeper-mcp (MCP, API and web UI)" \

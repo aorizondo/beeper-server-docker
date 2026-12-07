@@ -55,8 +55,14 @@ done
 if [ -n "${BEEPER_MCP_API_KEY:-}" ]; then
   mcp_port=${BEEPER_MCP_PORT:-8000}
   mcp_host=${BEEPER_MCP_HOST:-0.0.0.0}
+  # Default token file: the Beeper CLI's most recent target (`beeper setup` writes one per login and a new
+  # login revokes the previous token, so an older target such as desktop.json can hold a dead token).
+  if [ -z "${BEEPER_TOKEN_FILE:-}" ]; then
+    BEEPER_TOKEN_FILE=$(ls -t /data/.beeper/targets/*.json 2>/dev/null | head -1)
+    BEEPER_TOKEN_FILE=${BEEPER_TOKEN_FILE:-/data/.beeper/targets/desktop.json}
+  fi
   token_source=${BEEPER_ACCESS_TOKEN:+BEEPER_ACCESS_TOKEN}
-  token_source=${token_source:-${BEEPER_TOKEN_FILE:-/data/.beeper/targets/desktop.json}}
+  token_source=${token_source:-$BEEPER_TOKEN_FILE}
   echo "[mcp] beeper-mcp on port ${mcp_port}: MCP /v1/mcp, API /api" >&2
   echo "[mcp] token source: ${token_source}" >&2
   # UI state, as beeper-mcp will decide it: a password always enables it; without one it is only open
@@ -81,7 +87,6 @@ if [ -n "${BEEPER_MCP_API_KEY:-}" ]; then
     BEEPER_MCP_HOST=$mcp_host
     BEEPER_MCP_PORT=$mcp_port
     BEEPER_URL=${BEEPER_URL:-http://127.0.0.1:23373}
-    BEEPER_TOKEN_FILE=${BEEPER_TOKEN_FILE:-/data/.beeper/targets/desktop.json}
     BEEPER_MCP_READONLY=${BEEPER_MCP_READONLY:-0}
     BBCTL_BIN=${BBCTL_BIN:-$(command -v bbctl || echo /usr/local/bin/bbctl)}
     export BEEPER_MCP_HOST BEEPER_MCP_PORT BEEPER_URL BEEPER_TOKEN_FILE BEEPER_MCP_READONLY BBCTL_BIN

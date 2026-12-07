@@ -14,7 +14,7 @@ The MCP with events, the JSON API and the setup web UI (`beeper-mcp`) are a sepa
   [Beeper Desktop API docs](https://developers.beeper.com)) with only the scopes a client needs, and
   pass it to the client — for `beeper-mcp`, as `BEEPER_ACCESS_TOKEN`.
 - **Full access token (fallback):** `beeper-setup login` stores one in
-  `/data/.beeper/targets/desktop.json` (field `accessToken`). It can read and send in every chat: use
+  the newest file in `/data/.beeper/targets/` (field `auth.accessToken`). It can read and send in every chat: use
   it only as the fallback, and treat it like a password.
 
 ## MCP, Beeper's own (`/v0/mcp`, streamable HTTP)
@@ -91,7 +91,7 @@ the key) are not Host-restricted. Set `BEEPER_TRUST_PROXY=1` only when a reverse
 created through Beeper's OAuth flow (`/oauth/*`, see the [Beeper Desktop API
 docs](https://developers.beeper.com)): that is the recommended setup, and the token then lives in one
 variable instead of the full-access file. Without it the server falls back to `BEEPER_TOKEN_FILE`
-(`/data/.beeper/targets/desktop.json`), the **full-access** token from the Beeper login. The log says
+(the newest `/data/.beeper/targets/*.json`; each `beeper-setup login` writes one and revokes the previous token), the **full-access** token from the Beeper login. The log says
 which source is used (`[mcp] token source: …`); the token itself is never logged and never on a command
 line, only in the environment of the beeper-mcp process.
 
