@@ -4,6 +4,11 @@
 set -eu
 API=http://127.0.0.1:23373
 
+# `docker exec` starts as root: drop to the same user as the server, so everything under /data keeps one owner.
+if [ "$(id -u)" = 0 ]; then
+  exec setpriv --reuid 10001 --regid 10001 --init-groups "$0" "$@"
+fi
+
 usage() {
   cat <<'TXT'
 Steps for a new deployment (each one asks for what it needs):

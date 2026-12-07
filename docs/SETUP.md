@@ -1,7 +1,14 @@
 # Setup, step by step
 
-Run every command in a terminal **inside the container**: your panel's service console, or
-`docker exec -it <container> …`. Each step is safe to repeat.
+Two ways to do the same steps: the **web UI** at `http://<host>:8000/` (set `BEEPER_MCP_API_KEY` and
+`BEEPER_UI_PASSWORD`, open the page, follow it), or the commands below in a terminal **inside the
+container**: your panel's service console, or `docker exec -it <container> …`. Each step is safe to
+repeat.
+
+Reaching the UI through a hostname or a proxy: add it to `BEEPER_MCP_ALLOWED_HOSTS` (e.g.
+`localhost:8000,beeper.example.com`), and set `BEEPER_TRUST_PROXY=1` when a reverse proxy is in front;
+otherwise the page answers **421**. No `BEEPER_UI_PASSWORD` means no UI at all on this image's `0.0.0.0`
+bind (the MCP and API keep working).
 
 ## 1. Sign Beeper Server in and verify it
 
